@@ -82,6 +82,14 @@ in
     networking.firewall.allowedTCPPortRanges = allowedPortRanges;
     networking.firewall.allowedUDPPortRanges = allowedPortRanges;
 
+    # Hold pkgs.frp at the pinned upstream release (frp.nix). Applied as an
+    # overlay so both environment.systemPackages below and services.frp's
+    # internal pkgs.frp reference resolve to the pin, and any consumer of
+    # this module (not just mkNixosConfig hosts) gets it.
+    nixpkgs.overlays = [
+      (final: _prev: { frp = final.callPackage ./frp.nix { }; })
+    ];
+
     services.frp.instances."libreport" = {
       enable = true;
       role = "server";

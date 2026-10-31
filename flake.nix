@@ -41,6 +41,10 @@
         ] ++ modules ++ [ path ];
       };
 
+    # Standalone pinned frp (same expression the frp-server module overlays).
+    # `nix build .#frp` is the bump smoke-test.
+    packages.x86_64-linux.frp = nixpkgs.legacyPackages.x86_64-linux.callPackage ./modules/frp-server/frp.nix { };
+
     checks.x86_64-linux.eval-modules = import ./checks/eval-modules.nix inputs;
     checks.x86_64-linux.eval-modules-exec = import ./checks/eval-modules-exec.nix inputs;
   };
